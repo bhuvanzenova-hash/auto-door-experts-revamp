@@ -1,8 +1,10 @@
 .DS_Store
 __pycache__/
 *.pyc
+node_modules/
 _unused/
-auto-door-new-design.zip
 autodoor-revamp/
-auto-door-staging-upload.zip
 auto-door-staging-upload/
+auto-door-staging-upload.zip
+auto-door-new-design.zip
+auto-door-wordpress.zip

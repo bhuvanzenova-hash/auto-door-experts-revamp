@@ -1,0 +1,11 @@
+{
+  "trailingSlash": true,
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }],
+  "redirects": [
+    { "source": "/site", "destination": "/", "permanent": false },
+    { "source": "/site/index.html", "destination": "/", "permanent": false },
+    { "source": "/site/blog.html", "destination": "/blog/", "permanent": false },
+    { "source": "/site/blog-:slug.html", "destination": "/:slug/", "permanent": false },
+    { "source": "/site/:slug.html", "destination": "/:slug/", "permanent": false }
+  ]
+}

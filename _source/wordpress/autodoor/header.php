@@ -1,0 +1,31 @@
+<?php
+/**
+ * Site header.
+ *
+ * @package autodoor
+ */
+
+?><!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<a class="skip" href="#main"><?php esc_html_e( 'Skip to content', 'autodoor' ); ?></a>
+<header class="top">
+	<div class="wrap top__in">
+		<?php echo autodoor_logo(); // phpcs:ignore ?>
+		<button class="top__menu" type="button" aria-expanded="false" aria-controls="nav" data-menu><?php esc_html_e( 'Menu', 'autodoor' ); ?></button>
+		<nav class="nav" id="nav" aria-label="<?php esc_attr_e( 'Main', 'autodoor' ); ?>">
+			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'menu', 'depth' => 2, 'fallback_cb' => 'autodoor_menu_fallback' ) ); ?>
+		</nav>
+		<a class="top__tel" href="<?php echo esc_url( autodoor_tel() ); ?>"><?php echo esc_html( autodoor_get( 'phone' ) ); ?></a>
+		<?php if ( ! autodoor_is_shop_page() ) : ?>
+			<a class="btn top__cta" href="#quote"><?php esc_html_e( 'Get a quote', 'autodoor' ); ?></a>
+		<?php endif; ?>
+	</div>
+</header>
+<main id="main">

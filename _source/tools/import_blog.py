@@ -1,7 +1,7 @@
 """One-off importer: pull every post from the live blog into src/blog/.
 
 Writes src/blog/posts.json (metadata) and src/blog/content/<slug>.html
-(sanitised article body), and downloads featured images to assets/img/blog/.
+(sanitised article body), and downloads featured images to images/blog/.
 Run with: python3 -I tools/import_blog.py
 """
 import html
@@ -120,7 +120,7 @@ def main():
     urls = re.findall(r"<loc>([^<]+)</loc>", sitemap)
     slugs = {u.rstrip("/").rsplit("/", 1)[-1] for u in urls}
     (ROOT / "src/blog/content").mkdir(parents=True, exist_ok=True)
-    img_dir = ROOT.parent / "assets/img/blog"
+    img_dir = ROOT / "images/blog"
     img_dir.mkdir(parents=True, exist_ok=True)
     posts = []
     for url in urls:

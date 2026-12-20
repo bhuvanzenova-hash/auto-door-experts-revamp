@@ -1,0 +1,413 @@
+{
+ "media": [
+  {
+   "key": "technician",
+   "file": "technician.webp"
+  },
+  {
+   "key": "handover",
+   "file": "handover.webp"
+  },
+  {
+   "key": "servicing",
+   "file": "servicing.webp"
+  },
+  {
+   "key": "pharmacy",
+   "file": "pharmacy.webp"
+  },
+  {
+   "key": "health",
+   "file": "health.webp"
+  },
+  {
+   "key": "aged",
+   "file": "aged.webp"
+  },
+  {
+   "key": "shopping",
+   "file": "shopping.webp"
+  },
+  {
+   "key": "warehouse",
+   "file": "warehouse.webp"
+  },
+  {
+   "key": "hotel",
+   "file": "hotel.webp"
+  },
+  {
+   "key": "office",
+   "file": "office.webp"
+  },
+  {
+   "key": "public",
+   "file": "public.webp"
+  },
+  {
+   "key": "centre",
+   "file": "centre.webp"
+  }
+ ],
+ "pages": [
+  {
+   "slug": "home",
+   "title": "Home",
+   "excerpt": "Automatic sliding and swing doors, installed, serviced and repaired across Australia. 24/7 breakdown service. Call 1300 829 998.",
+   "full": true,
+   "file": "home.html"
+  },
+  {
+   "slug": "emergency-breakdown-service",
+   "title": "Emergency Breakdown Service",
+   "excerpt": "Automatic door stuck open or closed? We take breakdown calls 24 hours a day. Call 1300 829 998.",
+   "full": true,
+   "file": "emergency-breakdown-service.html"
+  },
+  {
+   "slug": "sales-and-installation",
+   "title": "Sales And Installation",
+   "excerpt": "Single, double and telescopic sliding doors, swing doors, and operators for existing doors. Free site inspection.",
+   "full": true,
+   "file": "sales-and-installation.html"
+  },
+  {
+   "slug": "periodic-maintenance",
+   "title": "Periodic Maintenance",
+   "excerpt": "Planned automatic door servicing with AS 5007 checks and a written report after every visit.",
+   "full": true,
+   "file": "periodic-maintenance.html"
+  },
+  {
+   "slug": "spare-parts",
+   "title": "Spare Parts",
+   "excerpt": "Sensors, motors, belts, rollers, control boards, locks and operators for automatic doors. Send a photo and we will identify the part.",
+   "full": true,
+   "file": "spare-parts.html"
+  },
+  {
+   "slug": "industries",
+   "title": "Industries",
+   "excerpt": "Automatic doors for hospitals, aged care, shopping centres, pharmacies, warehouses, hotels, offices and public buildings.",
+   "full": true,
+   "file": "industries.html"
+  },
+  {
+   "slug": "about-us",
+   "title": "About Us",
+   "excerpt": "Australian owned and operated automatic door specialists based in Prestons, NSW.",
+   "full": true,
+   "file": "about-us.html"
+  },
+  {
+   "slug": "contact-us",
+   "title": "Contact Us",
+   "excerpt": "Get a quote, book a repair or set up servicing. Call 1300 829 998 any time.",
+   "full": true,
+   "file": "contact-us.html"
+  },
+  {
+   "slug": "blog",
+   "title": "Blog",
+   "excerpt": "",
+   "full": false,
+   "file": ""
+  },
+  {
+   "slug": "privacy-policy",
+   "title": "Privacy Policy",
+   "excerpt": "",
+   "full": false,
+   "file": "privacy-policy.html"
+  },
+  {
+   "slug": "terms-conditions",
+   "title": "Terms &amp; Conditions",
+   "excerpt": "",
+   "full": false,
+   "file": "terms-conditions.html"
+  }
+ ],
+ "posts": [
+  {
+   "slug": "automatic-door-installation-in-sydney",
+   "title": "Automatic door installation in Sydney: timeline and site checks",
+   "date": "2026-12-18",
+   "excerpt": "Planning automatic door installation in Sydney? See the timeline, the site checks, and what to bring to the first visit.",
+   "image": true,
+   "category": "Installation"
+  },
+  {
+   "slug": "warehouse-automatic-doors-western-sydney",
+   "title": "Automatic doors for warehouses in Western Sydney",
+   "date": "2026-12-16",
+   "excerpt": "Warehouse automatic doors in Western Sydney need more than a shopfront operator. See what works for dust, impact and early starts",
+   "image": true,
+   "category": "By industry"
+  },
+  {
+   "slug": "automatic-door-repair-in-sydney",
+   "title": "Automatic door repair in Sydney: who to call and what to ask",
+   "date": "2026-12-12",
+   "excerpt": "Need automatic door repair in Sydney? See who to call, what to ask, and what happens on a normal call-out across Sydney and NSW.",
+   "image": true,
+   "category": "Repairs"
+  },
+  {
+   "slug": "automatic-sliding-doors-sydney-handover",
+   "title": "Automatic Door Handover: Documents and Staff Briefing to Request",
+   "date": "2026-11-26",
+   "excerpt": "Getting new automatic sliding doors Sydney? Use this handover checklist for the documents, test records and staff briefing to ask for before sign-off.",
+   "image": true,
+   "category": "Installation"
+  },
+  {
+   "slug": "automatic-swing-doors-retrofit-site",
+   "title": "Retrofitting an Existing Swing Door: What the Site Survey Needs to Check",
+   "date": "2026-11-24",
+   "excerpt": "Thinking of an existing automatic swing doors? What a proper site survey checks first: door condition, space, power, users and building requirements.",
+   "image": true,
+   "category": "Installation"
+  },
+  {
+   "slug": "automatic-door-replacement-in-building",
+   "title": "Replacing an Automatic Door in an Occupied Building: Planning Temporary Access",
+   "date": "2026-11-23",
+   "excerpt": "Planning an automatic door replacement while your building stays open? How to sequence the work, brief tenants and keep safe access throughout.",
+   "image": true,
+   "category": "Installation"
+  },
+  {
+   "slug": "automatic-door-installation-sydney",
+   "title": "Comparing Automatic Door Installation Quotes in Sydney: A Scope Checklist",
+   "date": "2026-11-16",
+   "excerpt": "Comparing quotes for automatic door installation Sydney? Use this scope checklist to see what each quote includes, excludes and hands over before you sign.",
+   "image": true,
+   "category": "Installation"
+  },
+  {
+   "slug": "aged-care-automatic-doors-nsw",
+   "title": "Automatic doors for aged care and hotels in NSW",
+   "date": "2026-10-26",
+   "excerpt": "What Aged Care Automatic Doors and hotel lobbies in NSW actually need from an automatic door, beyond a standard shopfront slider.",
+   "image": true,
+   "category": "By industry"
+  },
+  {
+   "slug": "automatic-door-maintenance-plan-nsw",
+   "title": "An automatic door maintenance plan that facilities actually keep",
+   "date": "2026-10-25",
+   "excerpt": "A plain automatic door maintenance rhythm for commercial automatic doors in NSW: what is checked, how often, and what a useful service sheet looks like.",
+   "image": true,
+   "category": "Maintenance"
+  },
+  {
+   "slug": "warehouse-automatic-doors-nsw",
+   "title": "Warehouse automatic doors in NSW",
+   "date": "2026-10-24",
+   "excerpt": "Why a shopfront operator fails on a warehouse automatic doors in NSW, and what to specify for forklifts, dust, wind and early starts.",
+   "image": true,
+   "category": "By industry"
+  },
+  {
+   "slug": "automatic-door-repair-sydney",
+   "title": "Automatic door repair Sydney: what actually happens on a call-out",
+   "date": "2026-10-21",
+   "excerpt": "Need automatic door repair Sydney? Learn what to check before a tech arrives, common failure causes, expected repair times, and emergency call-out steps.",
+   "image": true,
+   "category": "Repairs"
+  },
+  {
+   "slug": "pharmacy-automatic-doors-guide",
+   "title": "Automatic Doors for Hospitals, Pharmacies & Supermarkets: A Healthcare & Retail Buyer’s Guide",
+   "date": "2026-09-25",
+   "excerpt": "Looking for pharmacy automatic doors, hospital entries, or retail systems? Compare cycle specs, touchless hygiene, and mandatory AS 5007 compliance rules.",
+   "image": true,
+   "category": "By industry"
+  },
+  {
+   "slug": "automatic-doors-sydney-nsw-service-areas",
+   "title": "Automatic Doors Across Sydney & NSW: Where We Service",
+   "date": "2026-09-21",
+   "excerpt": "Looking for automatic doors Sydney and NSW installation or repairs? From the CBD and Western Sydney to regional hubs, see our exact coverage.",
+   "image": true,
+   "category": "Buying guide"
+  },
+  {
+   "slug": "commercial-automatic-doors-nsw-buyers-guide",
+   "title": "Commercial Automatic Doors: The Complete NSW Buyer’s Guide",
+   "date": "2026-09-16",
+   "excerpt": "Buying commercial automatic doors for your NSW business? Compare door types, AS 5007 compliance rules, real installation costs, and installer checklists.",
+   "image": true,
+   "category": "Buying guide"
+  },
+  {
+   "slug": "automatic-door-sensor-repair-sydney",
+   "title": "Automatic Door Sensor Repair: What to Check Before You Call a Technician",
+   "date": "2026-09-14",
+   "excerpt": "Automatic door sensor not working? Check these 3 simple things before booking a service call. Fast, practical troubleshooting for Sydney properties.",
+   "image": true,
+   "category": "Repairs"
+  },
+  {
+   "slug": "automatic-doors-as5007-compliance-nsw",
+   "title": "Automatic Doors AS5007 Compliance: What Every NSW Business Owner Should Know",
+   "date": "2026-08-26",
+   "excerpt": "Ensure automatic doors AS5007 compliance for your NSW facility. Learn requirements for disability access doors, hospitals, aged care, and NDIS standards.",
+   "image": true,
+   "category": "Compliance"
+  },
+  {
+   "slug": "signs-automatic-door-repair-sydney",
+   "title": "5 Signs Your Automatic Door Needs Repair (And Who to Call in Sydney)",
+   "date": "2026-08-24",
+   "excerpt": "Doors sticking, slowing, or not opening? 5 warning signs your automatic door repair sydney — and how to get fast help in Sydney.",
+   "image": true,
+   "category": "Repairs"
+  },
+  {
+   "slug": "automatic-sliding-vs-swing-doors-sydney",
+   "title": "Automatic Sliding Doors vs. Swing Doors: Which Is Right for Your Sydney Business?",
+   "date": "2026-08-17",
+   "excerpt": "Compare sliding vs. swing Automatic doors for commercial spaces in Sydney. Discover differences in cost, space efficiency, compliance, and traffic flow.",
+   "image": true,
+   "category": "Buying guide"
+  },
+  {
+   "slug": "automatic-door-cost-sydney-price-guide",
+   "title": "How Much Does an Automatic Door Cost in Sydney? (2026 Price Guide)",
+   "date": "2026-08-11",
+   "excerpt": "What does an automatic door cost in Sydney? Real 2026 price ranges for sliding & swing doors, installation, and maintenance.",
+   "image": true,
+   "category": "Buying guide"
+  },
+  {
+   "slug": "office-retail-fitout-entrance-systems",
+   "title": "Fitting Out a New Office or Retail Space in Sydney? Why Your Entrance System Matters",
+   "date": "2026-07-25",
+   "excerpt": "Planning a shop fitout or office fitout in Sydney? Here's why your entrance system deserves attention early, not as an afterthought.",
+   "image": true,
+   "category": "By industry"
+  },
+  {
+   "slug": "automatic-door-maintenance",
+   "title": "Automatic Door Maintenance vs. Servicing vs. Repair: What’s the Difference?",
+   "date": "2026-07-21",
+   "excerpt": "Maintenance, servicing, and repair aren't the same thing for automatic doors. Learn the difference and how each affects your costs and compliance.",
+   "image": true,
+   "category": "Maintenance"
+  },
+  {
+   "slug": "automatic-doors-by-industry-nsw",
+   "title": "Automatic Doors for Every Industry: Hospitals, Pharmacies, Supermarkets, Warehouses & More",
+   "date": "2026-07-16",
+   "excerpt": "Find the right automatic doors for hospitals, pharmacies, retail stores, supermarkets, warehouses, offices and commercial buildings across NSW.",
+   "image": true,
+   "category": "By industry"
+  },
+  {
+   "slug": "sensor-doors-vs-touchless-doors",
+   "title": "Sensor Doors vs Touchless Doors: A Complete Guide for Sydney Businesses.",
+   "date": "2026-07-09",
+   "excerpt": "Sensor doors and touchless doors aren't the same. Learn the key differences, benefits, and which entry system is best for your Sydney business..",
+   "image": true,
+   "category": "Buying guide"
+  },
+  {
+   "slug": "how-long-do-commercial-automatic-doors-last",
+   "title": "The Full Lifecycle of a Commercial Automatic Door: From Installation to End-of-Life Replacement",
+   "date": "2026-06-07",
+   "excerpt": "Wondering how long commercial automatic doors last? This guide covers every lifecycle stage from installation to replacement, plus a maintenance checklist to extend door lifespan.",
+   "image": true,
+   "category": "Maintenance"
+  },
+  {
+   "slug": "how-a-prestons-retail-centre-automatic-door-maintenance",
+   "title": "How a Prestons Retail Centre Cut Door Repair Callouts by 80% With a Bi-Annual Service Plan?",
+   "date": "2026-06-03",
+   "excerpt": "Learn how a Prestons retail centre cut automatic door repair callouts by 80% with a bi-annual service plan.",
+   "image": true,
+   "category": "Maintenance"
+  },
+  {
+   "slug": "commercial-automatic-doors-in-winter-maintenance",
+   "title": "8 Things That Happen To Commercial Automatic Doors In Winter And How To Prepare Your Business",
+   "date": "2026-06-01",
+   "excerpt": "Commercial automatic doors in winter face sensor faults, worn seals, and moisture damage. Learn 8 common problems and how to prepare your Sydney business.",
+   "image": true,
+   "category": "Maintenance"
+  },
+  {
+   "slug": "planning-automatic-door-installation-sydney",
+   "title": "Planning To Install A New Automatic Door? Here’s What Business Owners In Sydney Wish They’d Known First",
+   "date": "2026-05-29",
+   "excerpt": "Planning automatic door installation in Sydney? Learn door types, safety features, accessibility, maintenance needs, and mistakes to avoid before you commit.",
+   "image": true,
+   "category": "Installation"
+  },
+  {
+   "slug": "as5007-automatic-door-compliance-guide-sydney-property-managers",
+   "title": "What Sydney Commercial Property Managers Need To Know About Automatic Door Standards: AS5007 Compliance Explained",
+   "date": "2026-05-20",
+   "excerpt": "Learn what Sydney commercial property managers need to know about AS5007 automatic door compliance, inspections, servicing, safety risks, and maintenance requirements.",
+   "image": true,
+   "category": "Compliance"
+  },
+  {
+   "slug": "what-does-a-scheduled-automatic-door-service-include",
+   "title": "What A Scheduled Door Service Actually Includes Most Companies Don’t Tell You This?",
+   "date": "2026-05-07",
+   "excerpt": "This guide explains what should happen during a proper scheduled door service. It is written for homeowners, property managers, and business owners who want",
+   "image": true,
+   "category": "Maintenance"
+  },
+  {
+   "slug": "what-to-do-when-automatic-door-sensor-stops-working",
+   "title": "Your Sensor Door Is Broken – What to Do Before It Costs You a Customer",
+   "date": "2026-05-07",
+   "excerpt": "Learn what to do when automatic door sensor stops working? Learn how to check if your sensor is faulty, what causes failure, and when to call a technician before it costs you a customer.",
+   "image": true,
+   "category": "Repairs"
+  },
+  {
+   "slug": "the-hidden-costs-of-ignoring-your-commercial-doors-annual-service",
+   "title": "The Hidden Costs Of Ignoring Your Commercial Door’s Annual Service",
+   "date": "2026-05-06",
+   "excerpt": "The hidden costs of poor door maintenance are not always obvious. The repair bill is only one part of the problem.",
+   "image": true,
+   "category": "Maintenance"
+  },
+  {
+   "slug": "what-are-automatic-sliding-door-systems-australia",
+   "title": "Automatic Sliding Door Systems In Australia: Commercial And Residential Solutions Explained",
+   "date": "2026-05-05",
+   "excerpt": "Wondering what are automatic sliding door systems? Discover how they work, the types available in Australia, and what to check before choosing one for your commercial or residential property.",
+   "image": true,
+   "category": "Buying guide"
+  },
+  {
+   "slug": "how-to-choose-the-right-automatic-door-installer-in-sydney",
+   "title": "How To Choose The Right Automatic Door Installer In Sydney?",
+   "date": "2026-04-28",
+   "excerpt": "Choosing an automatic door installer is not only about finding someone who can fit a door. It is about choosing a person or company that understands safety,",
+   "image": true,
+   "category": "Buying guide"
+  },
+  {
+   "slug": "5-services-you-should-expect-from-a-professional-automatic-door-company",
+   "title": "5 Services You Should Expect From A Professional Automatic Door Company",
+   "date": "2026-04-09",
+   "excerpt": "This article walks through the five services every business owner should reasonably expect from a professional automatic door company. The focus is on",
+   "image": true,
+   "category": "Buying guide"
+  },
+  {
+   "slug": "what-type-of-automatic-door-is-right-for-your-business",
+   "title": "What Type Of Automatic Door Is Right For Your Business?",
+   "date": "2026-04-07",
+   "excerpt": "Choosing the right entrance matters more than many business owners think. The right system improves customer flow, saves energy, supports accessibility, and",
+   "image": true,
+   "category": "Buying guide"
+  }
+ ]
+}
