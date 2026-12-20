@@ -65,7 +65,7 @@ IND = [
     ("hotels", "Hotels", "hotel", "Automatic sliding doors opening into a hotel lobby", "Guests hear a noisy door before they reach reception.",
      ["Quiet operation", "Glass doors with slim frames", "Finishes to match the building"]),
     ("offices", "Offices and shops", "office", "Glass entrance at a city office building", "You need a tidy, reliable entrance without paying for heavy-duty gear.",
-     ["Sliding and swing doors", "Operators for existing doors", "Work planned with your builder"]),
+     ["Sliding and swing doors", "Regular servicing", "Work planned with your builder"]),
     ("government", "Public buildings and NDIS", "public", "Automatic doors on public building frontages", "Everyone has to be able to get in, and auditors will ask for paperwork.",
      ["AS 5007 compliant installs", "Disability access and NDIS work", "Written service records"]),
 ]
@@ -73,22 +73,23 @@ IND = [
 def home():
     svc = lambda key, alt, title, text, slug: group("svc", img(key, alt), group("svc__t", h(3, f'<a href="{L(slug)}">{title}</a>'), p(text)))
     return [
-        sc('[autodoor_doors title="Automatic doors, installed, serviced and repaired" text="Pick a door to see how it opens."]'),
+        sc('[autodoor_hero title="Automatic doors, installed, serviced and repaired" text="For shops, hospitals, offices and homes across Australia."]'),
         section("sec services", wrap(
             group("urgent", img("technician", "Technician repairing the operator above a sliding door"),
                   group("urgent__t", h(2, "Door stuck? Call us now."), p("Stuck open, stuck shut or closing on people. We take breakdown calls 24 hours a day."), sc("[autodoor_call]"), p(f'<a href="{L("emergency-breakdown-service")}">What to do while you wait</a>'))),
             group("svcs",
-                  svc("handover", "Technicians handing over a finished entrance", "New doors", "Supplied and installed, or an operator added to the door you have.", "sales-and-installation"),
+                  svc("handover", "Technicians handing over a finished entrance", "New doors", "Sliding and swing doors, supplied and installed.", "sales-and-installation"),
                   svc("servicing", "Technician recording a door service on a tablet", "Servicing", "Two planned visits a year, with a written report each time.", "periodic-maintenance"),
                   svc("pharmacy", "Technicians fitting a part to a sliding door", "Spare parts", "Sensors, belts, motors, locks and control boards.", "spare-parts")))),
-        section("ind", wrap(h(2, "What goes wrong in your building"), group("ind__items", *[
-            group("ind__item", img(key, alt), h(3, name), p(prob), ul(fix), p(f'<a href="{L("industries")}#{slug}">More about {name[0].lower() + name[1:]}</a>'))
-            for slug, name, key, alt, prob, fix in IND]))),
-        sc("[autodoor_quote]"),
         section("case", img("centre", "Shopping centre entrance with a wide sliding door"),
                 group("case__t", p("80%", "case__n"), h(2, "fewer emergency callouts"),
                       p("A Prestons retail centre used to wait for its doors to break. Two planned services a year changed that."),
                       buttons(("See servicing", L("periodic-maintenance"), ""), ("Read the story", L("how-a-prestons-retail-centre-automatic-door-maintenance"), "is-line")))),
+        section("ind", wrap(h(2, "What goes wrong in your building"), group("ind__items", *[
+            group("ind__item", img(key, alt), h(3, name), p(prob), ul(fix), p(f'<a href="{L("industries")}#{slug}">More about {name[0].lower() + name[1:]}</a>'))
+            for slug, name, key, alt, prob, fix in IND]))),
+        sc('[autodoor_showroom title="Walk up to our doors in 3D" text="Step into the courtyard, look around and open the doors."]'),
+        sc("[autodoor_quote]"),
         section("sec ask", wrap(
             group("ask__q", h(2, "Common questions"),
                   faq("Do your doors meet Australian Standards?", "Yes. We design and install to Australian Standards, including AS 5007, and to the relevant safety and access rules."),
@@ -118,7 +119,7 @@ def emergency():
 
 def sales():
     return [
-        sc('[autodoor_doors title="Choose your door and watch it open" text="We supply it, install it and look after it." start="telescopic"]'),
+        sc('[autodoor_showroom title="Find the right door for your entrance" text="Open each one in 3D. We supply, install and look after them all." heading="h1" doors="no"]'),
         section("sec", wrap(h(2, "Which door suits your entrance?"), sc("[autodoor_styles]"))),
         section("steps", wrap(h(2, "How an installation runs"), ul([
             "<strong>Site inspection</strong>We measure the opening and look at foot traffic, power and access. It is free.",
@@ -275,7 +276,7 @@ MEDIA = {  # key: (source file, crop for ffmpeg or None, alt)
 PAGES = [
     ("home", "Home", home, "Automatic sliding and swing doors, installed, serviced and repaired across Australia. 24/7 breakdown service. Call 1300 829 998."),
     ("emergency-breakdown-service", "Emergency Breakdown Service", emergency, "Automatic door stuck open or closed? We take breakdown calls 24 hours a day. Call 1300 829 998."),
-    ("sales-and-installation", "Sales And Installation", sales, "Single, double and telescopic sliding doors, swing doors, and operators for existing doors. Free site inspection."),
+    ("sales-and-installation", "Sales And Installation", sales, "Single, double and telescopic sliding doors and swing doors. Free site inspection."),
     ("periodic-maintenance", "Periodic Maintenance", maintenance, "Planned automatic door servicing with AS 5007 checks and a written report after every visit."),
     ("spare-parts", "Spare Parts", parts, "Sensors, motors, belts, rollers, control boards, locks and operators for automatic doors. Send a photo and we will identify the part."),
     ("industries", "Industries", industries, "Automatic doors for hospitals, aged care, shopping centres, pharmacies, warehouses, hotels, offices and public buildings."),
@@ -292,8 +293,9 @@ TOPIC = {"automatic-doors-sydney-nsw-service-areas": "Buying guide", "automatic-
 
 def webp(job):
     src, dst, crop, width = job
-    vf = ",".join(x for x in [crop, f"scale='min({width},iw)':-2"] if x)
-    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(src), "-vf", vf, "-c:v", "libwebp", "-quality", "80", str(dst)], check=True)
+    # Small originals are enlarged first, then everything gets a light sharpen so edges stay crisp on dense screens.
+    vf = ",".join(x for x in [crop, f"scale='min({width},iw*1.6)':-2:flags=lanczos", "hqdn3d=1:1:0:0", "cas=0.5", "unsharp=5:5:0.4:5:5:0"] if x)
+    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(src), "-vf", vf, "-c:v", "libwebp", "-quality", "82", "-compression_level", "6", "-preset", "photo", str(dst)], check=True)
 
 def main():
     if OUT.exists(): shutil.rmtree(OUT)

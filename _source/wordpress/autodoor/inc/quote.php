@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 function autodoor_quote_questions() {
 	$doors = array();
 	foreach ( autodoor_door_styles() as $key => $door ) {
-		if ( empty( $door['service'] ) ) {
+		if ( empty( $door['only_3d'] ) ) {
 			$doors[ $key ] = $door['name'];
 		}
 	}
@@ -46,7 +46,7 @@ function autodoor_quote_questions() {
 			),
 			'new'     => array(
 				'title'   => __( 'Which door would you like?', 'autodoor' ),
-				'images'  => true,
+				'icons'   => true,
 				'options' => $doors,
 			),
 			'service' => array(
@@ -82,6 +82,7 @@ function autodoor_quote_questions() {
 				'hotel'      => __( 'Hotel or restaurant', 'autodoor' ),
 				'government' => __( 'Public building', 'autodoor' ),
 				'home'       => __( 'Home', 'autodoor' ),
+				'other'      => __( 'Other', 'autodoor' ),
 			),
 		),
 	);
@@ -94,10 +95,10 @@ function autodoor_quote_recipient( $need ) {
 }
 
 function autodoor_quote_options( $name, $question, $id ) {
-	$images = ! empty( $question['images'] );
-	$out    = sprintf( '<div class="opts%s">', $images ? ' opts--img' : '' );
+	$icons  = ! empty( $question['icons'] );
+	$out    = sprintf( '<div class="opts%s">', $icons ? ' opts--img' : '' );
 	foreach ( $question['options'] as $value => $label ) {
-		$img  = $images ? ( 'unsure' === $value ? '<i></i>' : sprintf( '<img src="%s" alt="" width="360" height="248" loading="lazy">', esc_url( autodoor_door_image( $value, true ) ) ) ) : '';
+		$img  = $icons ? ( 'unsure' === $value ? '<i></i>' : autodoor_door_icon( $value ) ) : '';
 		$hint = isset( $question['hints'][ $value ] ) ? '<small>' . esc_html( $question['hints'][ $value ] ) . '</small>' : '';
 		$out .= sprintf( '<label class="opt"><input type="radio" name="%s" value="%s" id="%s" data-label="%s"><span>%s%s%s</span></label>', esc_attr( $name ), esc_attr( $value ), esc_attr( "$id-$name-$value" ), esc_attr( $label ), $img, esc_html( $label ), $hint );
 	}
@@ -124,7 +125,7 @@ function autodoor_quote_section( $args = array() ) {
 			<div class="quote__side">
 				<<?php echo $h; // phpcs:ignore ?> id="quote-title"><?php echo esc_html( $a['title'] ); ?></<?php echo $h; // phpcs:ignore ?>>
 				<p><?php echo esc_html( $a['text'] ); ?></p>
-				<p class="quote__call"><?php esc_html_e( 'Door stuck right now? Call any time.', 'autodoor' ); ?> <a href="<?php echo esc_url( autodoor_tel() ); ?>"><?php echo esc_html( autodoor_get( 'phone' ) ); ?></a></p>
+				<p class="quote__call"><?php esc_html_e( 'Door stuck right now? Call any time.', 'autodoor' ); ?> <a href="<?php echo esc_url( autodoor_tel() ); ?>"><?php echo autodoor_phone_icon() . esc_html( autodoor_get( 'phone' ) ); // phpcs:ignore ?></a></p>
 			</div>
 			<form class="qf" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" data-quote-form<?php echo $a['need'] ? ' data-need="' . esc_attr( $a['need'] ) . '"' : ''; ?>>
 				<input type="hidden" name="action" value="autodoor_quote">
@@ -139,7 +140,7 @@ function autodoor_quote_section( $args = array() ) {
 				<?php if ( 'sent' === $state ) : ?>
 					<p class="qf__msg" role="status"><?php esc_html_e( 'Thanks. We have your request and will call you back.', 'autodoor' ); ?></p>
 				<?php elseif ( 'error' === $state ) : ?>
-					<p class="qf__msg qf__msg--bad" role="alert"><?php esc_html_e( 'That did not send. Check your name, phone and suburb, then try again.', 'autodoor' ); ?></p>
+					<p class="qf__msg qf__msg--bad" role="alert"><?php esc_html_e( 'That did not send. Check your name, phone and postcode, then try again.', 'autodoor' ); ?></p>
 				<?php endif; ?>
 
 				<fieldset class="step" data-step="need">
@@ -160,8 +161,8 @@ function autodoor_quote_section( $args = array() ) {
 					<legend><?php esc_html_e( 'Where should we call you?', 'autodoor' ); ?></legend>
 					<div class="fields">
 						<p><label for="q-name"><?php esc_html_e( 'Name', 'autodoor' ); ?></label><input id="q-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="q-name-e"><span class="err" id="q-name-e"><?php esc_html_e( 'Enter your name.', 'autodoor' ); ?></span></p>
-						<p><label for="q-phone"><?php esc_html_e( 'Phone', 'autodoor' ); ?></label><input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required aria-describedby="q-phone-e"><span class="err" id="q-phone-e"><?php esc_html_e( 'Enter a phone number with at least 8 digits.', 'autodoor' ); ?></span></p>
-						<p><label for="q-suburb"><?php esc_html_e( 'Suburb or postcode', 'autodoor' ); ?></label><input id="q-suburb" name="suburb" type="text" autocomplete="address-level2" maxlength="120" required aria-describedby="q-suburb-e"><span class="err" id="q-suburb-e"><?php esc_html_e( 'Enter the suburb or postcode of the door.', 'autodoor' ); ?></span></p>
+						<p><label for="q-phone"><?php esc_html_e( 'Phone', 'autodoor' ); ?></label><input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required aria-describedby="q-phone-h q-phone-e"><small id="q-phone-h"><?php esc_html_e( 'Mobile (04) or NSW landline (02)', 'autodoor' ); ?></small><span class="err" id="q-phone-e"><?php esc_html_e( 'Enter a 10-digit number starting with 04 or 02.', 'autodoor' ); ?></span></p>
+						<p><label for="q-postcode"><?php esc_html_e( 'Postcode', 'autodoor' ); ?></label><input id="q-postcode" name="postcode" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="4" pattern="[0-9]{4}" required aria-describedby="q-postcode-h q-postcode-e"><small id="q-postcode-h"><?php esc_html_e( 'Where the door is', 'autodoor' ); ?></small><span class="err" id="q-postcode-e"><?php esc_html_e( 'Enter a 4-digit postcode.', 'autodoor' ); ?></span></p>
 						<p><label for="q-email"><?php esc_html_e( 'Email (optional)', 'autodoor' ); ?></label><input id="q-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="q-email-e"><span class="err" id="q-email-e"><?php esc_html_e( 'Check the email address.', 'autodoor' ); ?></span></p>
 						<p class="wide"><label for="q-message"><?php esc_html_e( 'Anything else? (optional)', 'autodoor' ); ?></label><textarea id="q-message" name="message" rows="2" maxlength="3000"></textarea></p>
 						<p class="wide"><label for="q-photo"><?php esc_html_e( 'Photo of the door (optional)', 'autodoor' ); ?></label><input id="q-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic" aria-describedby="q-photo-e"><span class="err" id="q-photo-e"><?php esc_html_e( 'Choose a photo under 8 MB.', 'autodoor' ); ?></span></p>
@@ -191,6 +192,15 @@ add_shortcode( 'autodoor_quote', static function ( $atts ) {
 	return autodoor_quote_section( array_filter( (array) $atts ) );
 } );
 
+/** Tidy a mobile (04) or NSW landline (02) number. Returns '' when it is neither. The form script has the same rule. */
+function autodoor_clean_phone( $raw ) {
+	$n = preg_replace( '/^(?:\+?61|0061)0?/', '0', preg_replace( '/[\s().-]/', '', $raw ) );
+	if ( preg_match( '/^04\d{8}$/', $n ) ) {
+		return preg_replace( '/^(\d{4})(\d{3})(\d{3})$/', '$1 $2 $3', $n );
+	}
+	return preg_match( '/^02[3-9]\d{7}$/', $n ) ? preg_replace( '/^(\d{2})(\d{4})(\d{4})$/', '$1 $2 $3', $n ) : '';
+}
+
 /** Validate, store and email one request. Returns the enquiry ID or a WP_Error. */
 function autodoor_quote_process( $in, $files ) {
 	if ( ! empty( $in['website'] ) ) {
@@ -215,14 +225,14 @@ function autodoor_quote_process( $in, $files ) {
 		'detail'  => $need && isset( $q['detail'][ $need ]['options'][ $detail ] ) ? $q['detail'][ $need ]['options'][ $detail ] : '',
 		'place'   => isset( $q['place']['options'][ $place ] ) ? $q['place']['options'][ $place ] : '',
 		'name'    => $text( 'name', 120 ),
-		'phone'   => $text( 'phone', 30 ),
-		'suburb'  => $text( 'suburb', 120 ),
+		'phone'   => autodoor_clean_phone( $text( 'phone', 30 ) ),
+		'postcode' => $text( 'postcode', 4 ),
 		'email'   => isset( $in['email'] ) && is_string( $in['email'] ) ? sanitize_email( $in['email'] ) : '',
 		'message' => isset( $in['message'] ) && is_string( $in['message'] ) ? mb_substr( sanitize_textarea_field( $in['message'] ), 0, 3000 ) : '',
 		'page'    => isset( $in['page'] ) && is_string( $in['page'] ) ? esc_url_raw( $in['page'] ) : '',
 	);
-	if ( ! $row['need'] || ! $row['name'] || ! $row['suburb'] || strlen( preg_replace( '/\D/', '', $row['phone'] ) ) < 8 ) {
-		return new WP_Error( 'invalid', __( 'Please choose a service and fill in your name, phone and suburb.', 'autodoor' ), array( 'status' => 400 ) );
+	if ( ! $row['need'] || ! $row['name'] || ! $row['phone'] || ! preg_match( '/^\d{4}$/', $row['postcode'] ) ) {
+		return new WP_Error( 'invalid', __( 'Please choose a service and fill in your name, postcode and a phone number starting with 04 or 02.', 'autodoor' ), array( 'status' => 400 ) );
 	}
 
 	$photo = 0;
@@ -244,7 +254,7 @@ function autodoor_quote_process( $in, $files ) {
 	$id = wp_insert_post( array(
 		'post_type'   => 'autodoor_enquiry',
 		'post_status' => 'private',
-		'post_title'  => wp_slash( sprintf( '%s, %s', $row['name'], $row['suburb'] ) ),
+		'post_title'  => wp_slash( sprintf( '%s, %s', $row['name'], $row['postcode'] ) ),
 	), true );
 	if ( is_wp_error( $id ) ) {
 		return $id;
@@ -268,7 +278,7 @@ function autodoor_quote_process( $in, $files ) {
 		$lines[] = __( 'Photo', 'autodoor' ) . ': ' . wp_get_attachment_url( $photo );
 	}
 	$headers = $row['email'] ? array( sprintf( 'Reply-To: %s <%s>', str_replace( array( '<', '>', '"', ',' ), '', $row['name'] ), $row['email'] ) ) : array();
-	$sent    = wp_mail( autodoor_quote_recipient( $need ), wp_specialchars_decode( sprintf( '%s: %s, %s', $row['need'], $row['name'], $row['suburb'] ) ), implode( "\n", $lines ), $headers );
+	$sent    = wp_mail( autodoor_quote_recipient( $need ), wp_specialchars_decode( sprintf( '%s: %s, %s', $row['need'], $row['name'], $row['postcode'] ) ), implode( "\n", $lines ), $headers );
 	update_post_meta( $id, '_autodoor_emailed', $sent ? 'yes' : 'no' );
 	return $id;
 }

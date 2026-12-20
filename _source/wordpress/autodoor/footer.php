@@ -22,7 +22,7 @@ $autodoor_terms = get_page_by_path( 'terms-conditions' );
 		?>
 		<div class="foot__call">
 			<p><?php esc_html_e( 'Call any time, day or night', 'autodoor' ); ?></p>
-			<a href="<?php echo esc_url( autodoor_tel() ); ?>"><?php echo esc_html( autodoor_get( 'phone' ) ); ?></a>
+			<a href="<?php echo esc_url( autodoor_tel() ); ?>"><?php echo autodoor_phone_icon() . esc_html( autodoor_get( 'phone' ) ); // phpcs:ignore ?></a>
 		</div>
 	</div>
 	<div class="wrap foot__base">
@@ -37,7 +37,7 @@ $autodoor_terms = get_page_by_path( 'terms-conditions' );
 </footer>
 <?php if ( ! autodoor_is_shop_page() ) : ?>
 <div class="dock">
-	<a href="<?php echo esc_url( autodoor_tel() ); ?>"><?php esc_html_e( 'Call', 'autodoor' ); ?></a>
+	<a href="<?php echo esc_url( autodoor_tel() ); ?>"><?php echo autodoor_phone_icon(); // phpcs:ignore ?><?php esc_html_e( 'Call now', 'autodoor' ); ?></a>
 	<a href="#quote"><?php esc_html_e( 'Get a quote', 'autodoor' ); ?></a>
 </div>
 <?php endif; ?>

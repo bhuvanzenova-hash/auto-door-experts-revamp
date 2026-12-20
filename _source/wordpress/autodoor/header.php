@@ -22,9 +22,9 @@
 		<nav class="nav" id="nav" aria-label="<?php esc_attr_e( 'Main', 'autodoor' ); ?>">
 			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'menu', 'depth' => 2, 'fallback_cb' => 'autodoor_menu_fallback' ) ); ?>
 		</nav>
-		<a class="top__tel" href="<?php echo esc_url( autodoor_tel() ); ?>"><?php echo esc_html( autodoor_get( 'phone' ) ); ?></a>
+		<a class="top__tel" href="<?php echo esc_url( autodoor_tel() ); ?>"><?php echo autodoor_phone_icon() . esc_html( autodoor_get( 'phone' ) ); // phpcs:ignore ?></a>
 		<?php if ( ! autodoor_is_shop_page() ) : ?>
-			<a class="btn top__cta" href="#quote"><?php esc_html_e( 'Get a quote', 'autodoor' ); ?></a>
+			<a class="btn btn--navy top__cta" href="#quote"><?php esc_html_e( 'Get a quote', 'autodoor' ); ?></a>
 		<?php endif; ?>
 	</div>
 </header>

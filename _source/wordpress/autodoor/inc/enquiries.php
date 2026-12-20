@@ -14,7 +14,7 @@ function autodoor_enquiry_fields() {
 		'place'   => __( 'Building', 'autodoor' ),
 		'name'    => __( 'Name', 'autodoor' ),
 		'phone'   => __( 'Phone', 'autodoor' ),
-		'suburb'  => __( 'Suburb', 'autodoor' ),
+		'postcode' => __( 'Postcode', 'autodoor' ),
 		'email'   => __( 'Email', 'autodoor' ),
 		'message' => __( 'Message', 'autodoor' ),
 		'page'    => __( 'Sent from', 'autodoor' ),

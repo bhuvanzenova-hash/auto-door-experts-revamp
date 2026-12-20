@@ -18,7 +18,7 @@
       "defaultFontSizes": false,
       "fontFamilies": [
         { "slug": "head", "name": "Sofia Sans Condensed", "fontFamily": "\"Sofia Sans Condensed\", \"Arial Narrow\", sans-serif" },
-        { "slug": "body", "name": "Atkinson Hyperlegible", "fontFamily": "\"Atkinson Hyperlegible\", Verdana, sans-serif" }
+        { "slug": "body", "name": "Sofia Sans", "fontFamily": "\"Sofia Sans\", Verdana, sans-serif" }
       ]
     }
   }

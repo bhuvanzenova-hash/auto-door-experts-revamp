@@ -22,48 +22,56 @@
     li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { open(false); a.focus(); } });
   });
 
-  /* 3D doors */
-  $$('[data-doors]').forEach(function (root) {
-    var canvas = $('[data-canvas]', root), still = $('[data-still]', root), toggle = $('[data-toggle]', root), link = $('[data-link]', root);
-    var picks = $$('[data-style]', root), current = root.dataset.doors, scene = null;
-    var label = function (open) {
-      var spin = current === 'revolving';
-      toggle.textContent = spin ? 'Turn it' : open ? 'Close door' : 'Open door';
+  /* Hero film: the doors close and open in a loop. The still picture stays for reduced motion, data saver and slow connections. */
+  var film = $('[data-film]'), net = navigator.connection || {};
+  if (film && !calm && !net.saveData && !/2g|3g/.test(net.effectiveType || '')) {
+    var play = function () { var p = film.play(); if (p) p.then(function () { film.classList.add('is-on'); }, function () {}); };
+    var roll = function () {
+      film.src = window.innerWidth > 760 ? film.dataset.film : film.dataset.filmSmall; film.load();
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting) play(); else film.pause(); }).observe(film);
     };
-    var pick = function (btn) {
-      current = btn.dataset.style;
-      picks.forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
-      $('[data-name]', root).textContent = $('span', btn).textContent;
-      $('[data-text]', root).textContent = btn.dataset.text;
-      still.src = $('img', btn).dataset.large; still.alt = $('span', btn).textContent;
-      link.setAttribute('href', btn.dataset.href);
-      link.textContent = btn.dataset.href.indexOf('need=repair') > -1 ? 'Book a repair' : 'Get a quote';
-      if (scene) { scene.show(current); label(true); }
-    };
-    picks.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        pick(btn);
-        var row = btn.parentNode;
-        if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: btn.offsetLeft - (row.clientWidth - btn.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
-      });
-    });
-    toggle.addEventListener('click', function () {
-      if (!scene) return;
-      if (current === 'revolving') { scene.show(current); return; }
-      label(scene.toggle());
-    });
-    var load = function () {
-      if (!cfg.doors) return;
-      var s = document.createElement('script');
-      s.src = cfg.doors;
-      s.onload = function () {
-        try { scene = window.AutoDoor3D.mount(canvas); } catch (err) { return; } // No WebGL: keep the still picture.
-        scene.show(current); label(true); toggle.hidden = false; root.classList.add('is-live');
-      };
-      document.head.appendChild(s);
-    };
-    if (document.readyState === 'complete') setTimeout(load, 60); else window.addEventListener('load', function () { setTimeout(load, 60); });
+    if (document.readyState === 'complete') roll(); else window.addEventListener('load', roll);
+  }
+
+  /* Once the first screen is done, fetch the remaining photos so scrolling never meets an empty box. */
+  if (!net.saveData && !/2g|3g/.test(net.effectiveType || '')) window.addEventListener('load', function () {
+    setTimeout(function () { $$('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; }); }, 900);
   });
+
+  /* Walk-in showroom */
+  var tour = $('[data-tour-dialog]');
+  if (tour && cfg.tour) (function () {
+    var view = null, loading = null, from = null, data = JSON.parse($('[data-tour-data]', tour).textContent);
+    if (cfg.tourBase) data.base = cfg.tourBase;
+    data.lite = window.innerWidth < 760;
+    var script = function () {
+      return loading || (loading = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = cfg.tour; s.onload = ok; s.onerror = function () { loading = null; no(); }; document.head.appendChild(s); }));
+    };
+    var start = function (name) {
+      from = document.activeElement; tour.showModal(); document.documentElement.classList.add('is-touring'); $('[data-error]', tour).hidden = true;
+      if (!history.state || !history.state.tour) history.pushState({ tour: 1 }, '');
+      if (location.protocol === 'file:') { tour.classList.add('is-flat'); $('[data-error]', tour).textContent = 'The 3D view works once the website is online.'; $('[data-error]', tour).hidden = false; return; }
+      script().then(function () {
+        view = view || window.AutoDoorTour(tour, data);
+        if (!view) { tour.classList.add('is-flat'); $('[data-error]', tour).textContent = 'This browser cannot show the 3D view. The drawings on the page show every door.'; $('[data-error]', tour).hidden = false; return; }
+        view.enter(name); $('[data-view]', tour).focus({ preventScroll: true });
+      }, function () { $('[data-error]', tour).hidden = false; });
+    };
+    $$('[data-tour]').forEach(function (b) {
+      b.addEventListener('click', function () { start(b.dataset.tour); });
+      b.addEventListener('pointerenter', function () { script().catch(function () {}); }, { once: true });
+    });
+    // Get the viewer and the first view ready as the visitor scrolls near, so stepping inside feels instant.
+    if ('IntersectionObserver' in window && location.protocol !== 'file:' && !net.saveData) {
+      var near = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; near.disconnect(); script().catch(function () {}); new Image().src = data.base + 'pano/centre-s.webp?' + data.ver; }, { rootMargin: '300px 0px' });
+      near.observe($('#doors-3d'));
+    }
+    var leave = function () { if (tour.open) tour.close(); };
+    $('[data-close]', tour).addEventListener('click', leave);
+    tour.addEventListener('close', function () { document.documentElement.classList.remove('is-touring'); if (history.state && history.state.tour) history.back(); if (from && from.focus) from.focus({ preventScroll: true }); });
+    window.addEventListener('popstate', leave);
+    $('[data-link]', tour).addEventListener('click', function () { history.replaceState(null, ''); from = null; leave(); });
+  })();
 
   /* Industries: turn the list into tabs */
   $$('.ind__items').forEach(function (root, n) {
@@ -152,9 +160,15 @@
       setTimeout(function () { var s = step(at); if (s && !s.hidden) { var l = $('legend', s); l.tabIndex = -1; l.focus({ preventScroll: true }); } }, calm ? 0 : 500);
     });
 
+    // Same rule as autodoor_clean_phone() in inc/quote.php: a mobile (04) or a NSW landline (02).
+    var phone = function (raw) {
+      var n = raw.replace(/[\s().-]/g, '').replace(/^(?:\+?61|0061)0?/, '0');
+      if (/^04\d{8}$/.test(n)) return n.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
+      return /^02[3-9]\d{7}$/.test(n) ? n.replace(/^(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3') : '';
+    };
     var ok = function (input) {
       var good = input.checkValidity();
-      if (input.name === 'phone') good = input.value.replace(/\D/g, '').length >= 8;
+      if (input.name === 'phone') good = !!phone(input.value);
       if (input.required && !input.value.trim()) good = false;
       if (input.type === 'file' && input.files[0]) good = input.files[0].size <= 8 * 1048576;
       input.closest('p').classList.toggle('is-bad', !good); input.setAttribute('aria-invalid', !good);
@@ -162,13 +176,13 @@
     };
     var fields = $$('.fields input', form);
     fields.forEach(function (i) {
-      i.addEventListener('blur', function () { if (i.value) ok(i); });
+      i.addEventListener('blur', function () { if (i.value && ok(i) && i.name === 'phone') i.value = phone(i.value); });
       i.addEventListener('input', function () { if (i.closest('.is-bad')) ok(i); });
     });
 
     var summary = function () {
       var rows = [0, 1, 2].map(function (i) { var r = $('input[name="' + name(i) + '"]:checked', form); return [$('button', marks[i]).textContent, r.dataset.label]; });
-      rows.push(['Phone', form.elements.phone.value.trim()], ['Suburb', form.elements.suburb.value.trim()]);
+      rows.push(['Phone', form.elements.phone.value.trim()], ['Postcode', form.elements.postcode.value.trim()]);
       var dl = $('[data-done-list]', form); dl.textContent = '';
       rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
     };
@@ -183,6 +197,7 @@
       if (at < 3) { if (answered(at)) go(at + 1, true); return; }
       var bad = fields.filter(function (i) { return i.name !== 'website' && !ok(i); });
       if (bad.length) { bad[0].focus(); return; }
+      form.elements.phone.value = phone(form.elements.phone.value);
       if (!cfg.endpoint) { finish(true); return; }
       var label = send.textContent; send.disabled = true; send.textContent = 'Sending...'; fail.hidden = true;
       fetch(cfg.endpoint, { method: 'POST', body: new FormData(form) })

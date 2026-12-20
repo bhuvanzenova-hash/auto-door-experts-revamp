@@ -1,15 +1,16 @@
 # The Auto Door Experts: WordPress website
 
-| File | What it is |
+| In this folder | What it is |
 |---|---|
-| `autodoor.zip` | The WordPress theme. It also contains every page, article and photo. |
-| `database/1-autodoor-database.sql` | The finished site as a database |
-| `database/2-create-admin.sql` | Creates your login after a database import |
-| `database/uploads.zip` | The photos that go with the database |
+| `website/` | The complete website: WordPress 7.2, the theme, every photo, and a `wp-config.php` to fill in |
+| `database/1-autodoor-database.sql` | The finished site's database: every page, article, menu and setting |
+| `database/2-create-admin.sql` | Creates your login after the database import |
+| `autodoor.zip` | The theme on its own, for a WordPress that is already running. It also contains every page, article and photo. |
 
-Needs WordPress 6.4 or newer and PHP 7.4 or newer. No paid plugins, no Elementor.
+The theme needs WordPress 6.4 or newer and PHP 7.4 or newer. No paid plugins, no Elementor.
 
-**Use Option A unless your host or developer asks for database files.**
+- **WordPress already running?** Use Option A.
+- **Empty hosting?** Use Option B.
 
 ## Before you start
 
@@ -18,7 +19,7 @@ Set this up as a fresh WordPress site rather than copying an old one. If you do 
 ## Option A: upload the theme (recommended, about 5 minutes)
 
 1. **Appearance > Themes > Add New > Upload Theme**. Choose `autodoor.zip`, install and activate.
-2. Open **Appearance > Set up website** and press the button. It takes about a minute.
+2. Open **Appearance > Set up website** and press the button. It takes one to three minutes. Keep the tab open.
 3. Done. Every page, article, photo and menu is in place.
 
 On a site that already has content:
@@ -28,19 +29,21 @@ On a site that already has content:
 - Articles with the same address are left as they are, and so is a published privacy policy.
 - Nothing is deleted.
 
-If the upload is refused for being too large, ask the host to raise the upload limit to 32 MB, or unzip `autodoor.zip` into `wp-content/themes/` using the hosting file manager.
+If the upload is refused for being too large, ask the host to raise the upload limit to 64 MB, or unzip `autodoor.zip` into `wp-content/themes/` using the hosting file manager.
 
-## Option B: import the database
+## Option B: upload the complete website and its database
 
-For a new, empty site. Every table starts with `ade_`, so the import does not change tables that are already there.
+For empty hosting. Every table starts with `ade_`, so the import does not change tables that are already there.
 
-1. Create a database and upload the WordPress files as usual.
-2. In phpMyAdmin, import `1-autodoor-database.sql`.
-3. Open `2-create-admin.sql` in a text editor. Fill in the site address, username, email and password at the top. Save it, then import it.
-4. In `wp-config.php`, set your database details and change the prefix line to `$table_prefix = 'ade_';`
-5. Unzip `autodoor.zip` into `wp-content/themes/`.
-6. Unzip `uploads.zip` into `wp-content/`, so you have `wp-content/uploads/2026/12/`.
-7. Log in, then go to **Settings > Permalinks** and press **Save**.
+1. In the hosting panel, create an empty MySQL database and a database user. Write down the database name, username, password and host.
+2. Upload everything **inside** `website/` to the web folder (usually `public_html`). Include the hidden file `.htaccess`.
+3. In phpMyAdmin, open the new database and import `database/1-autodoor-database.sql`.
+4. Open `database/2-create-admin.sql` in a text editor. Fill in the site address, username, email and password at the top. Save it, then import it.
+5. Open `wp-config.php` in the web folder. Fill in the database name, username, password and host. Replace the eight "put your unique phrase here" lines with the ones from https://api.wordpress.org/secret-key/1.1/salt/. Leave `$table_prefix = 'ade_';` as it is.
+6. Log in at `your-site/wp-admin/`, then go to **Settings > Permalinks** and press **Save**.
+7. Delete your edited copy of `2-create-admin.sql`. It contains your password.
+
+Already have a fresh WordPress and only want the database? Copy `website/wp-content/themes/autodoor` and `website/wp-content/uploads` into it, follow steps 3 to 7, and set the table prefix in its own `wp-config.php` to `ade_`.
 
 ## After either option
 
@@ -48,6 +51,7 @@ For a new, empty site. Every table starts with `ade_`, so the import does not ch
 - [ ] **Test the form four times**, once for each service, and check each inbox.
 - [ ] **Settings > Reading**: untick "Discourage search engines" when the site is ready for the public. Option B starts with it ticked.
 - [ ] Add a security plugin and turn on two-step login.
+- [ ] **Speed.** The theme saves finished pages and reuses them, so nothing needs setting up. If the host offers its own page cache (LiteSpeed, Nginx or Cloudflare), turn it on too: it answers before WordPress even starts. Ask for HTTP/2, compression and long browser caching for images.
 
 ## Changing things
 
@@ -60,9 +64,10 @@ For a new, empty site. Every table starts with `ade_`, so the import does not ch
 | Enquiries from the form | **Enquiries** in the left menu |
 | Form questions and answers | `inc/quote.php`, at the top |
 | Door names and descriptions | `inc/doors.php`, at the top |
+| Door drawings | `inc/door-icons.php` |
 | Colours | `assets/css/site.css`, at the top |
 
-The contact form appears on every page by itself. To place it somewhere else on a page, add `[autodoor_quote]`. The 3D doors are `[autodoor_doors]`, and the door comparison is `[autodoor_styles]`.
+The contact form appears on every page by itself. To place it somewhere else on a page, add `[autodoor_quote]`. The walk-in 3D courtyard is `[autodoor_showroom]`, the opening picture is `[autodoor_hero]`, and the door comparison is `[autodoor_styles]`.
 
 ## Where each enquiry goes
 
@@ -74,3 +79,5 @@ The contact form appears on every page by itself. To place it somewhere else on 
 | Spare parts | spareparts@theautodoorexperts.com.au |
 
 Each one is also saved in the dashboard, with a note if the email could not be sent.
+
+Name, postcode and phone are required. The phone must be an Australian mobile (04) or a NSW landline (02). To accept other numbers, change the rule in two places: `autodoor_clean_phone()` in `inc/quote.php` and `phone` in `assets/js/site.js`.

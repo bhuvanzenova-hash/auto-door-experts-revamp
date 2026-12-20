@@ -56,7 +56,7 @@ add_shortcode( 'autodoor_phone', function () {
 	return sprintf( '<a class="tel" href="%s">%s</a>', esc_url( autodoor_tel() ), esc_html( autodoor_get( 'phone' ) ) );
 } );
 add_shortcode( 'autodoor_call', function () {
-	return sprintf( '<p class="callnow"><a href="%s">%s</a></p>', esc_url( autodoor_tel() ), esc_html( autodoor_get( 'phone' ) ) );
+	return sprintf( '<p class="callnow"><a href="%s">%s%s</a></p>', esc_url( autodoor_tel() ), autodoor_phone_icon(), esc_html( autodoor_get( 'phone' ) ) );
 } );
 
 // [autodoor_emails] lists each department.

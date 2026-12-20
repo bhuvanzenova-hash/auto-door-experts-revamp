@@ -7,13 +7,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AUTODOOR_VERSION', '1.0.0' );
+define( 'AUTODOOR_VERSION', '1.2.0' );
 
 require get_template_directory() . '/inc/settings.php';
+require get_template_directory() . '/inc/door-icons.php';
 require get_template_directory() . '/inc/doors.php';
 require get_template_directory() . '/inc/quote.php';
 require get_template_directory() . '/inc/enquiries.php';
 require get_template_directory() . '/inc/template-tags.php';
+require get_template_directory() . '/inc/speed.php';
 if ( is_admin() ) {
 	require get_template_directory() . '/inc/setup-tool.php';
 }
@@ -44,13 +46,13 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_script( 'autodoor', $dir . '/assets/js/site.js', array(), $ver( '/assets/js/site.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_localize_script( 'autodoor', 'AUTODOOR', array(
 		'endpoint' => esc_url_raw( rest_url( 'autodoor/v1/quote' ) ),
-		'doors'    => $dir . '/assets/js/doors.js?ver=' . $ver( '/assets/js/doors.js' ),
+		'tour'     => $dir . '/assets/js/tour.js?ver=' . $ver( '/assets/js/tour.js' ),
 	) );
 } );
 
 // Preload the two fonts used above the fold.
 add_action( 'wp_head', function () {
-	foreach ( array( 'sofia-sans-condensed-latin-wght-normal', 'atkinson-hyperlegible-latin-400-normal' ) as $font ) {
+	foreach ( array( 'sofia-sans-condensed-latin-wght-normal', 'sofia-sans-latin-wght-normal' ) as $font ) {
 		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_template_directory_uri() . "/assets/fonts/$font.woff2" ) );
 	}
 }, 1 );
