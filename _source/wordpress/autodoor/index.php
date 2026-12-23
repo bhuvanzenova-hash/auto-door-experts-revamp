@@ -31,6 +31,7 @@ $autodoor_terms = get_categories( array( 'orderby' => 'count', 'order' => 'DESC'
 </section>
 <section class="sec blog">
 	<div class="wrap">
+		<h2><?php echo esc_html( is_search() ? __( 'Matching articles', 'autodoor' ) : ( is_paged() ? __( 'More articles', 'autodoor' ) : __( 'Latest articles', 'autodoor' ) ) ); ?></h2>
 		<?php if ( have_posts() ) : ?>
 			<div class="posts<?php echo is_home() && ! is_paged() ? ' posts--lead' : ''; ?>">
 				<?php

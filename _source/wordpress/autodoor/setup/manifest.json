@@ -13,8 +13,32 @@
    "file": "servicing.webp"
   },
   {
-   "key": "pharmacy",
-   "file": "pharmacy.webp"
+   "key": "parts",
+   "file": "parts.webp"
+  },
+  {
+   "key": "sensor",
+   "file": "sensor.webp"
+  },
+  {
+   "key": "team",
+   "file": "team.webp"
+  },
+  {
+   "key": "inspect",
+   "file": "inspect.webp"
+  },
+  {
+   "key": "quote",
+   "file": "quote.webp"
+  },
+  {
+   "key": "install",
+   "file": "install.webp"
+  },
+  {
+   "key": "test",
+   "file": "test.webp"
   },
   {
    "key": "health",
@@ -27,6 +51,10 @@
   {
    "key": "shopping",
    "file": "shopping.webp"
+  },
+  {
+   "key": "chemist",
+   "file": "chemist.webp"
   },
   {
    "key": "warehouse",

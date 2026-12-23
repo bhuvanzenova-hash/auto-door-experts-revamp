@@ -13,6 +13,7 @@ require get_template_directory() . '/inc/settings.php';
 require get_template_directory() . '/inc/door-icons.php';
 require get_template_directory() . '/inc/doors.php';
 require get_template_directory() . '/inc/quote.php';
+require get_template_directory() . '/inc/facts.php';
 require get_template_directory() . '/inc/enquiries.php';
 require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/speed.php';
@@ -50,10 +51,45 @@ add_action( 'wp_enqueue_scripts', function () {
 	) );
 } );
 
-// Preload the two fonts used above the fold.
+/**
+ * Headings use Lazzer (a paid font from Displaay). Put the licensed web files in assets/fonts/lazzer/,
+ * named like Lazzer-Bold.woff2, and they are picked up here. Until then Sofia Sans Condensed stands in.
+ */
+function autodoor_lazzer_files() {
+	static $files = null;
+	if ( null === $files ) {
+		$files   = array();
+		$weights = array( 'thin' => 100, 'light' => 300, 'regular' => 400, 'medium' => 500, 'semibold' => 600, 'bold' => 700, 'extrabold' => 800, 'black' => 900 );
+		foreach ( (array) glob( get_template_directory() . '/assets/fonts/lazzer/*.woff2' ) as $path ) {
+			$name = strtolower( basename( $path, '.woff2' ) );
+			if ( false !== strpos( $name, 'italic' ) ) {
+				continue;
+			}
+			$key = preg_replace( '/[^a-z]/', '', preg_replace( '/^lazzer/', '', $name ) );
+			$files[ isset( $weights[ $key ] ) ? $weights[ $key ] : 400 ] = basename( $path );
+		}
+		ksort( $files );
+	}
+	return $files;
+}
+
+// Preload the fonts used above the fold.
 add_action( 'wp_head', function () {
-	foreach ( array( 'sofia-sans-condensed-latin-wght-normal', 'sofia-sans-latin-wght-normal' ) as $font ) {
-		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( get_template_directory_uri() . "/assets/fonts/$font.woff2" ) );
+	$uri    = get_template_directory_uri() . '/assets/fonts/';
+	$lazzer = autodoor_lazzer_files();
+	$fonts  = array( 'sofia-sans-latin-wght-normal.woff2' );
+	if ( $lazzer ) {
+		$css = '';
+		foreach ( $lazzer as $weight => $file ) {
+			$css .= sprintf( '@font-face{font-family:"Lazzer";src:url("%s") format("woff2");font-weight:%d;font-display:swap}', esc_url( $uri . 'lazzer/' . $file ), $weight );
+		}
+		echo '<style id="autodoor-lazzer">' . $css . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		$fonts[] = 'lazzer/' . ( isset( $lazzer[700] ) ? $lazzer[700] : end( $lazzer ) );
+	} else {
+		$fonts[] = 'sofia-sans-condensed-latin-wght-normal.woff2';
+	}
+	foreach ( $fonts as $font ) {
+		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $uri . $font ) );
 	}
 }, 1 );
 

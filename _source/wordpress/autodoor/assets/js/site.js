@@ -8,7 +8,12 @@
   /* Menu */
   var burger = $('[data-menu]'), nav = $('#nav');
   if (burger) {
-    var setNav = function (open) { nav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open); };
+    var label = $('[data-menu-label]', burger);
+    var setNav = function (open) {
+      nav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open);
+      document.documentElement.classList.toggle('is-nav', open);
+      if (label) label.textContent = open ? 'Close' : 'Menu';
+    };
     burger.addEventListener('click', function () { setNav(!nav.classList.contains('is-open')); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a[href]:not([href="#"])')) setNav(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setNav(false); burger.focus(); } });
@@ -73,10 +78,103 @@
     $('[data-link]', tour).addEventListener('click', function () { history.replaceState(null, ''); from = null; leave(); });
   })();
 
-  /* Industries: turn the list into tabs */
+  /* Door showcase: one door at a time, picked from the tabs. Arrow keys move between tabs. */
+  $$('[data-doors]').forEach(function (root) {
+    var tabs = $$('[role="tab"]', root), panels = $$('[role="tabpanel"]', root);
+    var pick = function (i, focus) {
+      tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; panels[n].hidden = n !== i; });
+      if (focus) tabs[i].focus();
+      var im = $('img', panels[i]); if (im) im.loading = 'eager';
+    };
+    root.classList.add('is-tabs');
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(i); });
+      t.addEventListener('keydown', function (e) {
+        var k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); }
+      });
+    });
+    pick(0);
+  });
+
+  /* Scroll motion. Nothing here runs with reduced motion, and the page reads the same without it. */
+  var io = 'IntersectionObserver' in window;
+  var timeline = window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('view-timeline-inset: 0px 0px');
+
+  // Pinned carousel: the industries row slides sideways while the section holds still.
+  var pinned = function (root) {
+    var sec = root.closest('.ind'), wrap = sec && sec.firstElementChild, head = wrap && $('h2', wrap), items = $$('.ind__item', root);
+    if (!head || items.length < 3) return false;
+    var line = document.createElement('div'); line.className = 'ind__line'; line.setAttribute('aria-hidden', 'true');
+    head.insertAdjacentElement('afterend', line);
+    sec.classList.add('is-pin');
+    var size = function () {
+      var top = $('.top').offsetHeight; document.documentElement.style.setProperty('--top', top + 'px');
+      var start = wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft);
+      sec.style.setProperty('--travel', Math.max(0, Math.round(start + root.offsetWidth - head.getBoundingClientRect().right)) + 'px');
+    };
+    size();
+    var wait; window.addEventListener('resize', function () { clearTimeout(wait); wait = setTimeout(size, 150); });
+    // Keyboard users: bring the focused card into view by scrolling the page to its place in the row.
+    root.addEventListener('focusin', function (e) {
+      var i = items.indexOf(e.target.closest('.ind__item')); if (i < 0) return;
+      var travel = parseFloat(sec.style.getPropertyValue('--travel')) || 0, y = sec.getBoundingClientRect().top + window.pageYOffset - $('.top').offsetHeight;
+      window.scrollTo({ top: y + travel * i / (items.length - 1), behavior: 'auto' });
+    });
+    return true;
+  };
+
+  // Stepped installation: a sticky photo changes as each step comes into focus.
+  if (!calm && io) $$('.runs').forEach(function (root) {
+    var runs = $$('.run', root); if (runs.length < 3) return;
+    var stage = document.createElement('div'), count = document.createElement('div');
+    stage.className = 'runs__stage'; stage.setAttribute('aria-hidden', 'true'); count.className = 'runs__count';
+    var figs = runs.map(function (r) {
+      var f = $('figure', r).cloneNode(true), im = $('img', f); im.alt = ''; im.loading = 'lazy'; stage.appendChild(f);
+      count.appendChild(document.createElement('i')); return f;
+    });
+    stage.appendChild(count); root.insertBefore(stage, root.firstChild); root.classList.add('is-stepped');
+    var marks = $$('i', count);
+    var now = function (k) { runs.forEach(function (r, i) { r.classList.toggle('is-now', i === k); figs[i].classList.toggle('is-now', i === k); marks[i].classList.toggle('is-on', i <= k); }); };
+    var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) now(runs.indexOf(e.target)); }); }, { rootMargin: '-45% 0px -45% 0px' });
+    runs.forEach(function (r) { seen.observe(r); }); now(0);
+  });
+
+  // Big numbers count up once when they arrive.
+  if (!calm && io) $$('.case__n, .fact--money .fact__n').forEach(function (el) {
+    var text = el.textContent, m = text.match(/\d+/); if (!m) return;
+    var end = +m[0];
+    var run = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; run.disconnect();
+      var t0 = performance.now();
+      el.setAttribute('aria-label', text);
+      var tick = function (t) {
+        var k = Math.min(1, (t - t0) / 1300), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        el.textContent = text.replace(m[0], v); if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: .6 });
+    run.observe(el);
+  });
+
+  // Gentle reveal for headings, intros and cards below the first screen.
+  if (!calm && io) {
+    var pick = '#main h2, #main .lede, .svc, .fact, .vow, .chk, .fault, .sector, .doors__tabs, .door, .run, .ask details, .ind__item, .wait figure, .wait__t > *, .reach__t > *, .vows__h';
+    var skip = '.hero, .phero, .is-pin, .tour, dialog' + (timeline ? ', .case' : '') + (window.matchMedia('(min-width: 1081px)').matches ? ', .is-stepped' : '');
+    var els = $$(pick).filter(function (el) { return !el.closest(skip); });
+    var show = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; for (var k = els.indexOf(e.target); k >= 0 && !els[k].classList.contains('is-in'); k--) { els[k].classList.add('is-in'); show.unobserve(els[k]); } }); }, { rootMargin: '0px 0px -8% 0px' }); // a fast scroll can skip items, so everything above shows too
+    els.forEach(function (el) {
+      var mates = el.parentNode ? el.parentNode.querySelectorAll(':scope > [data-rv]').length : 0;
+      el.setAttribute('data-rv', ''); el.style.setProperty('--d', Math.min(mates, 5) * 0.08 + 's'); show.observe(el);
+    });
+    document.documentElement.classList.add('rv');
+  }
+
+  /* Industries: a pinned carousel where the browser can drive it from the scroll, tabs everywhere else */
   $$('.ind__items').forEach(function (root, n) {
     var items = $$('.ind__item', root), list = document.createElement('div');
     if (items.length < 2) return;
+    if (!calm && timeline && pinned(root)) return;
     list.className = 'ind__nav'; list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', 'Buildings');
     var tabs = items.map(function (item, i) {
       var b = document.createElement('button'); b.type = 'button'; b.id = 'ind-' + n + '-' + i;

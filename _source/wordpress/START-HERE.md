@@ -51,6 +51,10 @@ Already have a fresh WordPress and only want the database? Copy `website/wp-cont
 - [ ] **Test the form four times**, once for each service, and check each inbox.
 - [ ] **Settings > Reading**: untick "Discourage search engines" when the site is ready for the public. Option B starts with it ticked.
 - [ ] Add a security plugin and turn on two-step login.
+- [ ] **Heading font.** Headings are set in Lazzer, a paid font from Displaay (displaay.net). Buy a web licence and copy its `.woff2` files into `wp-content/themes/autodoor/assets/fonts/lazzer/`, named like `Lazzer-Bold.woff2`. The theme finds them by itself. Until then headings use Sofia Sans Condensed, which looks close.
+- [ ] **Photos.** Most people-and-building photos were made with an AI image tool to show the kind of shot each section needs. Swap in real photos of your team and your jobs when you have them: **Media**, then **Replace**, or edit the page. Keep them landscape, at least 1500 pixels wide. The five door-type pictures on New doors are 3D renders of real door types.
+- [ ] **Check the promises.** Read the New doors, Servicing, Spare parts, Breakdowns and About pages once and make sure every promise matches how you work (for example "price before parts" and "compliance certificate at handover"). Change any that do not.
+- [ ] **Facts on the home page** come from ABS (Survey of Disability, Ageing and Carers 2022), NSW Government 2024 population projections and PwC Australia (The Benefit of Design for Everyone, 2019). They live in `inc/facts.php`. Check them once a year.
 - [ ] **Speed.** The theme saves finished pages and reuses them, so nothing needs setting up. If the host offers its own page cache (LiteSpeed, Nginx or Cloudflare), turn it on too: it answers before WordPress even starts. Ask for HTTP/2, compression and long browser caching for images.
 
 ## Changing things
@@ -63,11 +67,13 @@ Already have a fresh WordPress and only want the database? Copy `website/wp-cont
 | Menus | **Appearance > Menus** |
 | Enquiries from the form | **Enquiries** in the left menu |
 | Form questions and answers | `inc/quote.php`, at the top |
-| Door names and descriptions | `inc/doors.php`, at the top |
+| Door names, descriptions and showcase text | `inc/doors.php`, at the top |
+| Door showcase photos | `assets/img/doors/` |
+| NSW facts on the home page | `inc/facts.php` |
 | Door drawings | `inc/door-icons.php` |
 | Colours | `assets/css/site.css`, at the top |
 
-The contact form appears on every page by itself. To place it somewhere else on a page, add `[autodoor_quote]`. The walk-in 3D courtyard is `[autodoor_showroom]`, the opening picture is `[autodoor_hero]`, and the door comparison is `[autodoor_styles]`.
+The contact form appears on every page by itself. To place it somewhere else on a page, add `[autodoor_quote]`. The walk-in 3D courtyard is `[autodoor_showroom]`, the opening picture is `[autodoor_hero]`, the door showcase is `[autodoor_styles]`, and the NSW facts are `[autodoor_facts]`.
 
 ## Where each enquiry goes
 

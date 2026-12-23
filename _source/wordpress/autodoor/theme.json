@@ -3,22 +3,61 @@
   "version": 3,
   "settings": {
     "appearanceTools": false,
-    "layout": { "contentSize": "720px", "wideSize": "1280px" },
+    "layout": {
+      "contentSize": "720px",
+      "wideSize": "1280px"
+    },
     "color": {
-      "defaultPalette": false, "defaultGradients": false, "defaultDuotone": false, "customGradient": false,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "customGradient": false,
       "palette": [
-        { "slug": "navy", "name": "Navy", "color": "#14233D" },
-        { "slug": "red", "name": "Red", "color": "#D7191F" },
-        { "slug": "steel", "name": "Steel", "color": "#E3E9EF" },
-        { "slug": "paper", "name": "Paper", "color": "#F8F9F7" },
-        { "slug": "white", "name": "White", "color": "#FFFFFF" }
+        {
+          "slug": "navy",
+          "name": "Charcoal",
+          "color": "#2B2325"
+        },
+        {
+          "slug": "red",
+          "name": "Red",
+          "color": "#D7191F"
+        },
+        {
+          "slug": "blush",
+          "name": "Blush",
+          "color": "#FCECEA"
+        },
+        {
+          "slug": "steel",
+          "name": "Soft grey",
+          "color": "#F4EFEE"
+        },
+        {
+          "slug": "paper",
+          "name": "Paper",
+          "color": "#FDFBFA"
+        },
+        {
+          "slug": "white",
+          "name": "White",
+          "color": "#FFFFFF"
+        }
       ]
     },
     "typography": {
       "defaultFontSizes": false,
       "fontFamilies": [
-        { "slug": "head", "name": "Sofia Sans Condensed", "fontFamily": "\"Sofia Sans Condensed\", \"Arial Narrow\", sans-serif" },
-        { "slug": "body", "name": "Sofia Sans", "fontFamily": "\"Sofia Sans\", Verdana, sans-serif" }
+        {
+          "slug": "head",
+          "name": "Lazzer",
+          "fontFamily": "\"Lazzer\", \"Sofia Sans Condensed\", \"Arial Narrow\", sans-serif"
+        },
+        {
+          "slug": "body",
+          "name": "Sofia Sans",
+          "fontFamily": "\"Sofia Sans\", Verdana, sans-serif"
+        }
       ]
     }
   }

@@ -14,24 +14,40 @@ function autodoor_door_styles() {
 			'text' => __( 'One panel slides to the side. Good for narrow entrances.', 'autodoor' ),
 			'best' => __( 'Small shops, clinics and back-of-house entries', 'autodoor' ),
 			'room' => __( 'Wall or fixed glass on one side', 'autodoor' ),
+			'pitch' => __( 'Clean, quiet entry for narrow doorways.', 'autodoor' ),
+			'body'  => __( 'One glass panel glides to the side while the rest of the frame stays fixed glass, so you keep the light and lose the door handle.', 'autodoor' ),
+			'opens' => __( 'One side', 'autodoor' ),
+			'why'   => array( __( 'Fits openings other doors cannot', 'autodoor' ), __( 'Hands-free for prams, trolleys and wheelchairs', 'autodoor' ), __( 'Quiet enough for clinics and offices', 'autodoor' ) ),
 		),
 		'double'     => array(
 			'name' => __( 'Double sliding', 'autodoor' ),
 			'text' => __( 'Two panels part from the middle. Best for wide shopfronts and busy entrances.', 'autodoor' ),
 			'best' => __( 'Shopping centres, hospitals and offices', 'autodoor' ),
 			'room' => __( 'Wall or fixed glass on both sides', 'autodoor' ),
+			'pitch' => __( 'The classic entrance for busy places.', 'autodoor' ),
+			'body'  => __( 'Two panels part from the middle for a wide, even opening that handles crowds coming and going all day.', 'autodoor' ),
+			'opens' => __( 'Both sides', 'autodoor' ),
+			'why'   => array( __( 'Wide opening for two-way traffic', 'autodoor' ), __( 'Heavy-duty operators built for constant use', 'autodoor' ), __( 'Hold-open setting for deliveries and peak times', 'autodoor' ) ),
 		),
 		'telescopic' => array(
 			'name' => __( 'Telescopic sliding', 'autodoor' ),
 			'text' => __( 'Panels stack behind each other, so you get a wider opening where side space is tight.', 'autodoor' ),
 			'best' => __( 'Supermarkets, trolleys, beds and prams', 'autodoor' ),
 			'room' => __( 'Less side wall than a double slider', 'autodoor' ),
+			'pitch' => __( 'The widest opening where wall space is tight.', 'autodoor' ),
+			'body'  => __( 'Panels stack behind each other as they open, giving a much wider clear opening than a standard slider in the same space.', 'autodoor' ),
+			'opens' => __( 'Stacked to one or both sides', 'autodoor' ),
+			'why'   => array( __( 'Extra width for trolleys, beds and prams', 'autodoor' ), __( 'Same footprint as a narrower door', 'autodoor' ), __( 'A strong choice when replacing an old entrance', 'autodoor' ) ),
 		),
 		'swing'      => array(
 			'name' => __( 'Swing', 'autodoor' ),
 			'text' => __( 'Opens like a regular door. For places where sliding panels will not fit.', 'autodoor' ),
 			'best' => __( 'Offices, corridors and accessible bathrooms', 'autodoor' ),
 			'room' => __( 'Clear floor where the door swings', 'autodoor' ),
+			'pitch' => __( 'Automation for doors that need to swing.', 'autodoor' ),
+			'body'  => __( 'A slim operator opens a hinged door with a push button or a wave of the hand, then closes it gently behind you.', 'autodoor' ),
+			'opens' => __( 'Swings in or out', 'autodoor' ),
+			'why'   => array( __( 'Often fitted to the door you already have', 'autodoor' ), __( 'Push button or touch-free sensor', 'autodoor' ), __( 'Soft, controlled closing', 'autodoor' ) ),
 		),
 		'existing'   => array(
 			'name'    => __( 'Old style door', 'autodoor' ),
@@ -43,6 +59,10 @@ function autodoor_door_styles() {
 			'text' => __( 'Turns as people walk through, so heating and cooling stay inside.', 'autodoor' ),
 			'best' => __( 'Office towers and hotels', 'autodoor' ),
 			'room' => __( 'Floor space inside and out', 'autodoor' ),
+			'pitch' => __( 'A landmark entrance that keeps the weather out.', 'autodoor' ),
+			'body'  => __( 'Glass wings turn slowly as people walk through, so wind, street noise and air-conditioning stay where they belong.', 'autodoor' ),
+			'opens' => __( 'Turns as you walk through', 'autodoor' ),
+			'why'   => array( __( 'Keeps heating and cooling inside', 'autodoor' ), __( 'Cuts draughts and street noise', 'autodoor' ), __( 'Usually paired with a swing door for wheelchair access', 'autodoor' ) ),
 		),
 	);
 }
@@ -169,20 +189,34 @@ function autodoor_tour_dialog() {
 	<?php
 }
 
-// [autodoor_styles] Side-by-side comparison of every door style.
+// [autodoor_styles] Door showcase: a photo, where it works and why, for every door style. Tabs when scripts run, a plain list otherwise.
 add_shortcode( 'autodoor_styles', function () {
-	$out = '<div class="styles">';
+	$dir  = get_template_directory_uri() . '/assets/img/doors/';
+	$tabs = '';
+	$out  = '';
+	$n    = 0;
 	foreach ( autodoor_door_styles() as $key => $door ) {
 		if ( ! empty( $door['only_3d'] ) ) {
 			continue;
 		}
+		$id    = 'door-' . $key;
+		$tabs .= sprintf( '<button type="button" role="tab" id="%1$s-tab" aria-controls="%1$s" aria-selected="%2$s"%3$s>%4$s<span>%5$s</span></button>', esc_attr( $id ), $n ? 'false' : 'true', $n ? ' tabindex="-1"' : '', autodoor_door_icon( $key ), esc_html( $door['name'] ) );
+		$why   = '';
+		foreach ( $door['why'] as $w ) {
+			$why .= '<li>' . esc_html( $w ) . '</li>';
+		}
 		$out .= sprintf(
-			'<article>%1$s<h3>%2$s</h3><p>%3$s</p><dl><dt>%4$s</dt><dd>%5$s</dd><dt>%6$s</dt><dd>%7$s</dd></dl><a href="%8$s">%9$s</a></article>',
-			autodoor_door_icon( $key ), esc_html( $door['name'] ), esc_html( $door['text'] ),
-			esc_html__( 'Suits', 'autodoor' ), esc_html( $door['best'] ), esc_html__( 'Needs', 'autodoor' ), esc_html( $door['room'] ),
-			esc_attr( autodoor_door_quote( $key, $door ) ),
-			esc_html__( 'Quote this door', 'autodoor' )
+			'<article class="door" id="%1$s" role="tabpanel" aria-labelledby="%1$s-tab"><figure><img src="%2$s" srcset="%3$s 800w, %2$s 1400w" sizes="(max-width: 760px) 100vw, 56vw" alt="%4$s" width="1400" height="1050" loading="%5$s"></figure>'
+			. '<div class="door__t"><h3>%6$s</h3><p class="door__pitch">%7$s</p><p>%8$s</p><dl><div><dt>%9$s</dt><dd>%10$s</dd></div><div><dt>%11$s</dt><dd>%12$s</dd></div><div><dt>%13$s</dt><dd>%14$s</dd></div></dl>'
+			. '<ul class="door__why">%15$s</ul><a class="btn" href="%16$s">%17$s</a></div></article>',
+			esc_attr( $id ), esc_url( $dir . $key . '-1400.webp' ), esc_url( $dir . $key . '-800.webp' ),
+			/* translators: %s: door style, e.g. Double sliding */
+			esc_attr( sprintf( __( '%s automatic door at a building entrance', 'autodoor' ), $door['name'] ) ), $n ? 'lazy' : 'eager',
+			esc_html( $door['name'] ), esc_html( $door['pitch'] ), esc_html( $door['body'] ),
+			esc_html__( 'Best for', 'autodoor' ), esc_html( $door['best'] ), esc_html__( 'Space needed', 'autodoor' ), esc_html( $door['room'] ), esc_html__( 'Opens', 'autodoor' ), esc_html( $door['opens'] ),
+			$why, esc_attr( autodoor_door_quote( $key, $door ) ), esc_html__( 'Get a price for this door', 'autodoor' )
 		);
+		++$n;
 	}
-	return $out . '</div>';
+	return '<div class="doors" data-doors><div class="doors__tabs" role="tablist" aria-label="' . esc_attr__( 'Door types', 'autodoor' ) . '">' . $tabs . '</div><div class="doors__panels">' . $out . '</div></div>';
 } );
